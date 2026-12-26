@@ -4,87 +4,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TeamTalk | Workplace Chat</title>
+<title>TeamTalk | Chat Support</title>
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;font-family:Arial,sans-serif;
- background:#f3f5f9;color:#172033;
+ background:#f2f4f8;color:#172033;
 }
-.app{display:flex;height:100vh;max-width:1500px;margin:auto;background:white}
+.app{display:flex;height:100vh;background:white;max-width:1500px;margin:auto}
 .sidebar{
- width:280px;background:#17243b;color:white;
+ width:270px;background:#17243b;color:white;
  padding:22px;flex-shrink:0;
 }
-.logo{font-size:24px;font-weight:bold;margin-bottom:35px}
-.channel{padding:14px;background:#263b5b;border-radius:9px}
-.members{margin-top:35px}
-.member{display:flex;align-items:center;gap:12px;margin:20px 0;font-size:14px}
-.avatar{
- width:36px;height:36px;border-radius:50%;
- display:grid;place-items:center;font-weight:bold;color:white;
+.logo{font-size:25px;font-weight:bold;margin-bottom:35px}
+.logo span{color:#61a5fa}
+.channel{
+ background:#263b5b;padding:14px;border-radius:9px;
+ font-size:14px;font-weight:bold;
 }
-.green{background:#15966b}.purple{background:#8558c9}
-.orange{background:#d58b35}.blue{background:#3275d9}
+.members{margin-top:35px}
+.members h4{font-size:12px;color:#9aabc3;letter-spacing:1px}
+.member{display:flex;align-items:center;gap:12px;margin:22px 0;font-size:14px}
+.avatar{
+ width:38px;height:38px;border-radius:50%;
+ display:grid;place-items:center;font-weight:bold;color:white;flex-shrink:0;
+}
+.green{background:#15966b}
+.purple{background:#8558c9}
+.orange{background:#d58b35}
+.blue{background:#3275d9}
 .me{background:#e8e9ed;color:#26344c}
-.status{font-size:11px;color:#aab9cf;margin-top:4px}
+.status{font-size:11px;color:#aab9cf;margin-top:5px}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
 .header{
- padding:20px 25px;border-bottom:1px solid #e9edf2;
+ padding:19px 24px;border-bottom:1px solid #e9edf2;
  display:flex;justify-content:space-between;align-items:center;
 }
-.header h3{margin:0}
+.header h3{margin:0 0 5px}
 .header small{color:#78869a}
+.online{color:#15966b;font-size:12px}
 .messages{flex:1;overflow-y:auto;padding:25px}
-.message{display:flex;gap:12px;margin-bottom:25px;align-items:flex-start}
-.content{max-width:85%}
+.message{display:flex;gap:12px;margin-bottom:24px;align-items:flex-start}
+.content{max-width:85%;min-width:0}
 .name{font-size:13px;font-weight:bold;margin-bottom:6px}
 .bubble{
  background:#f0f3f7;padding:12px 15px;
  border-radius:4px 13px 13px 13px;
- font-size:14px;line-height:1.55;
+ font-size:14px;line-height:1.55;overflow-wrap:anywhere;
 }
 .time{font-size:10px;color:#8993a2;margin-top:5px}
 .own{justify-content:flex-end}
-.own .bubble{background:#2864dc;color:white;border-radius:13px 4px 13px 13px}
+.own .bubble{
+ background:#2864dc;color:white;
+ border-radius:13px 4px 13px 13px;
+}
 .own .name,.own .time{text-align:right}
-.typing{padding:0 25px 12px;color:#68758a;font-size:12px;min-height:28px}
+.typing{
+ padding:0 25px 12px;color:#68758a;
+ font-size:12px;min-height:28px;
+}
 .composer{
  padding:15px 22px;border-top:1px solid #e9edf2;
  display:flex;gap:10px;
 }
 input{
- flex:1;min-width:0;padding:15px;border:1px solid #dce2eb;
- border-radius:9px;font-size:14px;outline:none;
+ flex:1;min-width:0;padding:15px;
+ border:1px solid #dce2eb;border-radius:9px;
+ font-size:14px;outline:none;
 }
 input:focus{border-color:#2864dc}
 button{
  background:#2864dc;color:white;border:0;
- border-radius:9px;padding:0 23px;font-weight:bold;
- cursor:pointer;
+ border-radius:9px;padding:0 23px;
+ font-weight:bold;cursor:pointer;
 }
+button:disabled{opacity:.5;cursor:not-allowed}
 button:hover{background:#194eb9}
+.footer-note{
+ padding:0 22px 9px;font-size:10px;color:#9aa3b2;
+}
 @media(max-width:650px){
- .sidebar{width:75px;padding:12px 8px}
+ .sidebar{width:72px;padding:12px 7px}
  .logo{font-size:12px;margin:10px 0 30px;text-align:center}
- .channel{font-size:11px;padding:10px 4px;text-align:center}
+ .channel{font-size:10px;padding:10px 3px;text-align:center}
  .member{justify-content:center}
  .member span:not(.avatar){display:none}
- .members h4{font-size:10px}
- .header{padding:16px}
+ .members h4{font-size:9px;text-align:center}
+ .header{padding:15px}
  .messages{padding:17px 12px}
  .content{max-width:88%}
  .composer{padding:12px}
- button{padding:0 15px}
+ button{padding:0 16px}
+ .typing{padding-left:15px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
 
 <aside class="sidebar">
- <div class="logo">TeamTalk.</div>
- <div class="channel"># IT Support Team</div>
+ <div class="logo">Team<span>Talk.</span></div>
+
+ <div class="channel"># Chat Support</div>
 
  <div class="members">
  <h4>TEAM MEMBERS</h4>
@@ -93,93 +116,139 @@ button:hover{background:#194eb9}
  <span class="avatar green">R</span>
  <span>Rahul<div class="status">Team Lead · Online</div></span>
  </div>
+
  <div class="member">
  <span class="avatar purple">P</span>
- <span>Priya<div class="status">Senior Engineer · Online</div></span>
+ <span>Priya<div class="status">Senior Chat Support Executive</div></span>
  </div>
+
  <div class="member">
  <span class="avatar orange">A</span>
- <span>Arjun<div class="status">Technical · Online</div></span>
+ <span>Arjun<div class="status">Subject Matter Expert</div></span>
  </div>
+
  <div class="member">
  <span class="avatar blue">S</span>
- <span>Sneha<div class="status">QA Engineer · Online</div></span>
+ <span>Sneha<div class="status">Subject Matter SPOC</div></span>
  </div>
+
  <div class="member">
  <span class="avatar me">Y</span>
- <span>You<div class="status">Support Engineer</div></span>
+ <span>You<div class="status">Chat Support Executive</div></span>
  </div>
  </div>
 </aside>
 
 <main class="main">
- <header class="header">
+
+<header class="header">
  <div>
- <h3>IT Support Team</h3>
- <small>5 members · Group conversation</small>
+  <h3>Chat Support</h3>
+  <small>Customer Support Operations · 5 members</small>
  </div>
- <small>● Online</small>
- </header>
+ <div class="online">● Team Online</div>
+</header>
 
- <section class="messages" id="messages">
- <div class="message">
- <span class="avatar green">R</span>
- <div class="content">
- <div class="name">Rahul · Team Lead</div>
- <div class="bubble">Good morning team! We have received a new ticket. A customer is unable to log in to the application. Can someone investigate this?</div>
- <div class="time">10:15 AM</div>
- </div>
- </div>
+<section class="messages" id="messages">
 
  <div class="message">
- <span class="avatar purple">P</span>
- <div class="content">
- <div class="name">Priya · Senior Engineer</div>
- <div class="bubble">Can we first confirm whether this issue is affecting a single user or multiple users?</div>
- <div class="time">10:16 AM</div>
+  <span class="avatar green">R</span>
+  <div class="content">
+   <div class="name">Rahul · Team Lead</div>
+   <div class="bubble">
+    Good morning team! We have received a new customer ticket regarding a payment deducted from the customer's account, but the order is still showing as unpaid. Can someone take ownership?
+   </div>
+   <div class="time">10:15 AM</div>
+  </div>
  </div>
+
+ <div class="message">
+  <span class="avatar purple">P</span>
+  <div class="content">
+   <div class="name">Priya · Senior Chat Support Executive</div>
+   <div class="bubble">
+    I suggest we first verify the transaction reference and check whether the payment confirmation has been received.
+   </div>
+   <div class="time">10:16 AM</div>
+  </div>
  </div>
- </section>
 
- <div class="typing" id="typing"></div>
+</section>
 
- <form class="composer" id="chatForm">
- <input id="messageInput" placeholder="Message your team..." autocomplete="off">
- <button type="submit">Send</button>
- </form>
+<div class="typing" id="typing"></div>
+
+<form class="composer" id="chatForm">
+ <input id="messageInput"
+ placeholder="Message your team..."
+ autocomplete="off">
+ <button type="submit" id="sendBtn">Send</button>
+</form>
+
+<div class="footer-note">
+ TeamTalk Workplace Communication Simulator
+</div>
+
 </main>
 </div>
 
 <script>
+
 const messages=document.getElementById("messages");
 const input=document.getElementById("messageInput");
 const typing=document.getElementById("typing");
+const sendBtn=document.getElementById("sendBtn");
 
 const bots=[
- {name:"Rahul",role:"Team Lead",avatar:"green",letter:"R"},
- {name:"Priya",role:"Senior Engineer",avatar:"purple",letter:"P"},
- {name:"Arjun",role:"Technical Specialist",avatar:"orange",letter:"A"},
- {name:"Sneha",role:"QA Engineer",avatar:"blue",letter:"S"}
+ {
+ name:"Rahul",
+ role:"Team Lead",
+ letter:"R",
+ avatar:"green"
+ },
+ {
+ name:"Priya",
+ role:"Senior Chat Support Executive",
+ letter:"P",
+ avatar:"purple"
+ },
+ {
+ name:"Arjun",
+ role:"Subject Matter Expert",
+ letter:"A",
+ avatar:"orange"
+ },
+ {
+ name:"Sneha",
+ role:"Subject Matter SPOC",
+ letter:"S",
+ avatar:"blue"
+ }
 ];
 
-let busy=false;
 let turn=0;
-let history=[];
+let busy=false;
+let conversation=[];
+let ticketTopic="payment";
+let ticketOwner="";
+let ticketStatus="Open";
 
-function addMessage(name,role,letter,avatar,text,own=false){
+function addMessage(bot,text,own=false){
+
  const div=document.createElement("div");
  div.className="message"+(own?" own":"");
 
  const icon=document.createElement("span");
- icon.className="avatar "+avatar;
- icon.textContent=letter;
+ icon.className="avatar "+bot.avatar;
+ icon.textContent=bot.letter;
 
  const content=document.createElement("div");
  content.className="content";
 
  const heading=document.createElement("div");
  heading.className="name";
- heading.textContent=own?"You":name+" · "+role;
+ heading.textContent=own
+ ? "You · Chat Support Executive"
+ : bot.name+" · "+bot.role;
 
  const bubble=document.createElement("div");
  bubble.className="bubble";
@@ -187,60 +256,181 @@ function addMessage(name,role,letter,avatar,text,own=false){
 
  const time=document.createElement("div");
  time.className="time";
- time.textContent=new Date().toLocaleTimeString([],
- {hour:"2-digit",minute:"2-digit"});
+ time.textContent=new Date().toLocaleTimeString([],{
+ hour:"2-digit",minute:"2-digit"
+ });
 
  content.append(heading,bubble,time);
  div.append(icon,content);
+
  messages.appendChild(div);
  messages.scrollTop=messages.scrollHeight;
+
 }
 
-function getReply(bot,userText){
- const text=userText.toLowerCase();
+function detectTopic(text){
 
- const replies={
- Rahul:[
- "Thanks for the update. Please take ownership of this ticket and keep the team informed.",
- "Who can help investigate this issue? Let's coordinate and resolve it.",
- "Please share the current status and expected resolution time."
- ],
- Priya:[
- "Can you share the exact error message received by the customer?",
- "Have you checked whether this issue is reproducible?",
- "Please verify whether other users are experiencing the same problem."
- ],
- Arjun:[
- "We should check the application logs and authentication service.",
- "This might be related to the API response. Can you verify the server logs?",
- "Let's investigate the technical side before proceeding with a resolution."
- ],
- Sneha:[
- "I can verify the functionality from the testing environment.",
- "We should also check the negative scenarios and reproduce the issue.",
- "Please share the test results once the investigation is completed."
- ]
+ const t=text.toLowerCase();
+
+ const topics={
+ payment:["payment","paid","deducted","transaction","money","amount"],
+ refund:["refund","refunded","return money","reversal"],
+ invoice:["invoice","billing","bill","receipt","gst"],
+ login:["login","log in","password","account access","locked"],
+ order:["order","delivery","shipment","tracking","dispatch"],
+ complaint:["complaint","angry","unhappy","escalation","customer issue"],
+ cancellation:["cancel","cancellation"]
  };
 
- if(text.includes("resolved")||text.includes("fixed"))
- return bot.name==="Rahul"
- ?"Great work. Please document the resolution and close the ticket."
- :"Good. Let's verify once more before marking the ticket resolved.";
+ for(const topic in topics){
+  if(topics[topic].some(word=>t.includes(word))){
+   return topic;
+  }
+ }
 
- if(text.includes("assign")||text.includes("take"))
- return bot.name==="Rahul"
- ?"Let's assign ownership clearly. Please confirm who is taking this ticket."
- :"I can support with the investigation. Please let me know what needs checking.";
+ return ticketTopic;
+}
 
- if(text.includes("login")||text.includes("error"))
- return replies[bot.name][0];
+function makeReply(bot,text){
 
- if(text.includes("update")||text.includes("status"))
- return bot.name==="Rahul"
- ?"Thanks. Please continue sharing progress until the ticket is closed."
- :replies[bot.name][1];
+ const t=text.toLowerCase();
+ const topic=detectTopic(text);
 
- return replies[bot.name][Math.floor(Math.random()*3)];
+ const isUpdate=t.includes("update")||
+ t.includes("status")||
+ t.includes("progress");
+
+ const isAssign=t.includes("assign")||
+ t.includes("ownership")||
+ t.includes("take this")||
+ t.includes("assigned");
+
+ const isResolve=t.includes("resolved")||
+ t.includes("fixed")||
+ t.includes("completed")||
+ t.includes("closed");
+
+ const isQuestion=t.includes("?");
+
+ if(isResolve){
+
+  if(bot.name==="Rahul"){
+   ticketStatus="Resolved";
+   return "Good work, team. Please ensure the customer has been informed and document the resolution before closing the ticket.";
+  }
+
+  if(bot.name==="Sneha"){
+   return "Before closure, let's make sure the customer has confirmed the resolution. We should also update the ticket notes.";
+  }
+
+  return "That's a positive update. Please make sure the resolution details are recorded in the ticket.";
+ }
+
+ if(isAssign){
+
+  if(bot.name==="Rahul"){
+   return "Let's clearly establish ownership. Please confirm who will handle the customer communication and who will coordinate the follow-up.";
+  }
+
+  if(bot.name==="Priya"){
+   return "I can assist with the customer communication if required. Let's make sure we have one clear ticket owner.";
+  }
+
+  if(bot.name==="Sneha"){
+   return "I'll coordinate the follow-up and make sure the ticket status is updated.";
+  }
+
+  return "I can provide the relevant process guidance to help the assigned executive.";
+ }
+
+ if(isUpdate){
+
+  if(bot.name==="Rahul"){
+   return "Thanks for the update. Please keep the ticket moving and share the next update once you have confirmation.";
+  }
+
+  if(bot.name==="Priya"){
+   return "Good. Please also ensure the customer receives a clear update rather than waiting without information.";
+  }
+
+  if(bot.name==="Sneha"){
+   return "I'll monitor the pending follow-up and coordinate with the concerned team.";
+  }
+
+  return "Please ensure the necessary details are documented so the next team member can follow the progress.";
+ }
+
+ if(isQuestion){
+
+  if(bot.name==="Rahul"){
+   return "Good question. Let's verify the details first and decide the next course of action based on the ticket priority.";
+  }
+
+  if(bot.name==="Priya"){
+   return "We should check the customer history and previous communication before giving them a final response.";
+  }
+
+  if(bot.name==="Sneha"){
+   return "I'll check with the concerned department and coordinate the required information.";
+  }
+
+  return "From a process perspective, let's verify the applicable policy before confirming anything to the customer.";
+ }
+
+ const responses={
+
+ payment:{
+ Rahul:"Please take ownership of this payment ticket. Check the transaction reference and coordinate with the payment team.",
+ Priya:"We should ask the customer for the transaction ID and payment confirmation. Avoid promising an immediate refund until we verify the status.",
+ Arjun:"According to the usual payment process, we should first confirm whether the transaction was successful or is still pending.",
+ Sneha:"I'll coordinate with the payment operations team and follow up for confirmation. Please keep the ticket open until we receive an update."
+ },
+
+ refund:{
+ Rahul:"Let's verify the refund eligibility and make sure the customer receives a realistic resolution timeline.",
+ Priya:"Please check the original order details, refund request date and applicable refund policy before responding.",
+ Arjun:"We should confirm whether the refund has been approved or is still awaiting processing.",
+ Sneha:"I'll coordinate with the refund team and track the pending request until we receive confirmation."
+ },
+
+ invoice:{
+ Rahul:"Please investigate the invoice discrepancy and confirm whether the customer needs a corrected invoice.",
+ Priya:"Let's compare the invoice amount against the order details and payment confirmation.",
+ Arjun:"Please verify the billing details and applicable invoice process before advising the customer.",
+ Sneha:"I'll coordinate with the billing SPOC and request an update on the invoice correction."
+ },
+
+ login:{
+ Rahul:"Please take ownership of the login complaint and establish whether this is an individual customer issue.",
+ Priya:"We should guide the customer through the password reset process and verify whether access is restored.",
+ Arjun:"Let's check the approved account recovery procedure and make sure the customer receives the correct instructions.",
+ Sneha:"I'll coordinate with the account support team if the issue requires further assistance."
+ },
+
+ order:{
+ Rahul:"Let's check the order status and identify whether the delay is with processing or delivery.",
+ Priya:"Please review the order history and provide the customer with the latest available update.",
+ Arjun:"We should verify the applicable delivery process before committing to a delivery date.",
+ Sneha:"I'll follow up with the fulfilment team and share their response with everyone."
+ },
+
+ complaint:{
+ Rahul:"This needs careful handling. Please acknowledge the customer's concern and take ownership of the follow-up.",
+ Priya:"Let's maintain a professional tone and avoid making the customer repeat information already shared.",
+ Arjun:"Please check the applicable complaint-handling process and escalation guidelines.",
+ Sneha:"I'll coordinate with the concerned SPOC and make sure the complaint is tracked until closure."
+ },
+
+ cancellation:{
+ Rahul:"Please verify the cancellation request and check whether the order is eligible for cancellation.",
+ Priya:"We should confirm the current order status before informing the customer about the cancellation.",
+ Arjun:"Let's follow the cancellation policy and explain any applicable conditions clearly.",
+ Sneha:"I'll coordinate with the order management team for confirmation."
+ }
+ };
+
+ return responses[topic][bot.name];
+
 }
 
 function sleep(ms){
@@ -248,50 +438,86 @@ function sleep(ms){
 }
 
 async function botConversation(userText){
+
  if(busy)return;
  busy=true;
+ sendBtn.disabled=true;
 
- // One or two relevant colleagues respond per message.
  const count=1+Math.floor(Math.random()*2);
  const selected=[];
 
  for(let i=0;i<count;i++){
-  const bot=bots[(turn+i)%bots.length];
-  selected.push(bot);
+  selected.push(bots[(turn+i)%bots.length]);
  }
 
  turn=(turn+count)%bots.length;
 
  for(const bot of selected){
+
   typing.textContent=bot.name+" is typing...";
+
   await sleep(5000+Math.floor(Math.random()*1001));
 
-  const reply=getReply(bot,userText);
-  addMessage(bot.name,bot.role,bot.letter,
-  bot.avatar,reply);
+  const reply=makeReply(bot,userText);
+
+  addMessage(bot,reply);
+
+  conversation.push({
+   sender:bot.name,
+   message:reply
+  });
 
   typing.textContent="";
-  await sleep(500);
+  messages.scrollTop=messages.scrollHeight;
+
+  await sleep(400);
  }
 
  typing.textContent="";
  busy=false;
+ sendBtn.disabled=false;
+ input.focus();
+
 }
 
 document.getElementById("chatForm").addEventListener("submit",function(e){
+
  e.preventDefault();
 
  const text=input.value.trim();
+
  if(!text||busy)return;
 
- addMessage("You","","Y","me",text,true);
- history.push({sender:"You",message:text});
+ const you={
+  name:"You",
+  role:"Chat Support Executive",
+  letter:"Y",
+  avatar:"me"
+ };
+
+ addMessage(you,text,true);
+
+ conversation.push({
+  sender:"You",
+  message:text
+ });
+
+ ticketTopic=detectTopic(text);
+
+ if(text.toLowerCase().includes("assign")){
+  ticketOwner="Under discussion";
+ }
+
+ if(text.toLowerCase().includes("resolved")){
+  ticketStatus="Resolved";
+ }
+
  input.value="";
 
  botConversation(text);
+
 });
 
-messages.scrollTop=messages.scrollHeight;
 </script>
 </body>
 </html>
