@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamTalk | Workplace Chat</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f5f9;color:#172033;
+}
+.app{display:flex;height:100vh;max-width:1500px;margin:auto;background:white}
+.sidebar{
+ width:280px;background:#17243b;color:white;
+ padding:22px;flex-shrink:0;
+}
+.logo{font-size:24px;font-weight:bold;margin-bottom:35px}
+.channel{padding:14px;background:#263b5b;border-radius:9px}
+.members{margin-top:35px}
+.member{display:flex;align-items:center;gap:12px;margin:20px 0;font-size:14px}
+.avatar{
+ width:36px;height:36px;border-radius:50%;
+ display:grid;place-items:center;font-weight:bold;color:white;
+}
+.green{background:#15966b}.purple{background:#8558c9}
+.orange{background:#d58b35}.blue{background:#3275d9}
+.me{background:#e8e9ed;color:#26344c}
+.status{font-size:11px;color:#aab9cf;margin-top:4px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.header{
+ padding:20px 25px;border-bottom:1px solid #e9edf2;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.header h3{margin:0}
+.header small{color:#78869a}
+.messages{flex:1;overflow-y:auto;padding:25px}
+.message{display:flex;gap:12px;margin-bottom:25px;align-items:flex-start}
+.content{max-width:85%}
+.name{font-size:13px;font-weight:bold;margin-bottom:6px}
+.bubble{
+ background:#f0f3f7;padding:12px 15px;
+ border-radius:4px 13px 13px 13px;
+ font-size:14px;line-height:1.55;
+}
+.time{font-size:10px;color:#8993a2;margin-top:5px}
+.own{justify-content:flex-end}
+.own .bubble{background:#2864dc;color:white;border-radius:13px 4px 13px 13px}
+.own .name,.own .time{text-align:right}
+.typing{padding:0 25px 12px;color:#68758a;font-size:12px;min-height:28px}
+.composer{
+ padding:15px 22px;border-top:1px solid #e9edf2;
+ display:flex;gap:10px;
+}
+input{
+ flex:1;min-width:0;padding:15px;border:1px solid #dce2eb;
+ border-radius:9px;font-size:14px;outline:none;
+}
+input:focus{border-color:#2864dc}
+button{
+ background:#2864dc;color:white;border:0;
+ border-radius:9px;padding:0 23px;font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#194eb9}
+@media(max-width:650px){
+ .sidebar{width:75px;padding:12px 8px}
+ .logo{font-size:12px;margin:10px 0 30px;text-align:center}
+ .channel{font-size:11px;padding:10px 4px;text-align:center}
+ .member{justify-content:center}
+ .member span:not(.avatar){display:none}
+ .members h4{font-size:10px}
+ .header{padding:16px}
+ .messages{padding:17px 12px}
+ .content{max-width:88%}
+ .composer{padding:12px}
+ button{padding:0 15px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="logo">TeamTalk.</div>
+ <div class="channel"># IT Support Team</div>
+
+ <div class="members">
+ <h4>TEAM MEMBERS</h4>
+
+ <div class="member">
+ <span class="avatar green">R</span>
+ <span>Rahul<div class="status">Team Lead · Online</div></span>
+ </div>
+ <div class="member">
+ <span class="avatar purple">P</span>
+ <span>Priya<div class="status">Senior Engineer · Online</div></span>
+ </div>
+ <div class="member">
+ <span class="avatar orange">A</span>
+ <span>Arjun<div class="status">Technical · Online</div></span>
+ </div>
+ <div class="member">
+ <span class="avatar blue">S</span>
+ <span>Sneha<div class="status">QA Engineer · Online</div></span>
+ </div>
+ <div class="member">
+ <span class="avatar me">Y</span>
+ <span>You<div class="status">Support Engineer</div></span>
+ </div>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="header">
+ <div>
+ <h3>IT Support Team</h3>
+ <small>5 members · Group conversation</small>
+ </div>
+ <small>● Online</small>
+ </header>
+
+ <section class="messages" id="messages">
+ <div class="message">
+ <span class="avatar green">R</span>
+ <div class="content">
+ <div class="name">Rahul · Team Lead</div>
+ <div class="bubble">Good morning team! We have received a new ticket. A customer is unable to log in to the application. Can someone investigate this?</div>
+ <div class="time">10:15 AM</div>
+ </div>
+ </div>
+
+ <div class="message">
+ <span class="avatar purple">P</span>
+ <div class="content">
+ <div class="name">Priya · Senior Engineer</div>
+ <div class="bubble">Can we first confirm whether this issue is affecting a single user or multiple users?</div>
+ <div class="time">10:16 AM</div>
+ </div>
+ </div>
+ </section>
+
+ <div class="typing" id="typing"></div>
+
+ <form class="composer" id="chatForm">
+ <input id="messageInput" placeholder="Message your team..." autocomplete="off">
+ <button type="submit">Send</button>
+ </form>
+</main>
+</div>
+
+<script>
+const messages=document.getElementById("messages");
+const input=document.getElementById("messageInput");
+const typing=document.getElementById("typing");
+
+const bots=[
+ {name:"Rahul",role:"Team Lead",avatar:"green",letter:"R"},
+ {name:"Priya",role:"Senior Engineer",avatar:"purple",letter:"P"},
+ {name:"Arjun",role:"Technical Specialist",avatar:"orange",letter:"A"},
+ {name:"Sneha",role:"QA Engineer",avatar:"blue",letter:"S"}
+];
+
+let busy=false;
+let turn=0;
+let history=[];
+
+function addMessage(name,role,letter,avatar,text,own=false){
+ const div=document.createElement("div");
+ div.className="message"+(own?" own":"");
+
+ const icon=document.createElement("span");
+ icon.className="avatar "+avatar;
+ icon.textContent=letter;
+
+ const content=document.createElement("div");
+ content.className="content";
+
+ const heading=document.createElement("div");
+ heading.className="name";
+ heading.textContent=own?"You":name+" · "+role;
+
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.textContent=text;
+
+ const time=document.createElement("div");
+ time.className="time";
+ time.textContent=new Date().toLocaleTimeString([],
+ {hour:"2-digit",minute:"2-digit"});
+
+ content.append(heading,bubble,time);
+ div.append(icon,content);
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function getReply(bot,userText){
+ const text=userText.toLowerCase();
+
+ const replies={
+ Rahul:[
+ "Thanks for the update. Please take ownership of this ticket and keep the team informed.",
+ "Who can help investigate this issue? Let's coordinate and resolve it.",
+ "Please share the current status and expected resolution time."
+ ],
+ Priya:[
+ "Can you share the exact error message received by the customer?",
+ "Have you checked whether this issue is reproducible?",
+ "Please verify whether other users are experiencing the same problem."
+ ],
+ Arjun:[
+ "We should check the application logs and authentication service.",
+ "This might be related to the API response. Can you verify the server logs?",
+ "Let's investigate the technical side before proceeding with a resolution."
+ ],
+ Sneha:[
+ "I can verify the functionality from the testing environment.",
+ "We should also check the negative scenarios and reproduce the issue.",
+ "Please share the test results once the investigation is completed."
+ ]
+ };
+
+ if(text.includes("resolved")||text.includes("fixed"))
+ return bot.name==="Rahul"
+ ?"Great work. Please document the resolution and close the ticket."
+ :"Good. Let's verify once more before marking the ticket resolved.";
+
+ if(text.includes("assign")||text.includes("take"))
+ return bot.name==="Rahul"
+ ?"Let's assign ownership clearly. Please confirm who is taking this ticket."
+ :"I can support with the investigation. Please let me know what needs checking.";
+
+ if(text.includes("login")||text.includes("error"))
+ return replies[bot.name][0];
+
+ if(text.includes("update")||text.includes("status"))
+ return bot.name==="Rahul"
+ ?"Thanks. Please continue sharing progress until the ticket is closed."
+ :replies[bot.name][1];
+
+ return replies[bot.name][Math.floor(Math.random()*3)];
+}
+
+function sleep(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function botConversation(userText){
+ if(busy)return;
+ busy=true;
+
+ // One or two relevant colleagues respond per message.
+ const count=1+Math.floor(Math.random()*2);
+ const selected=[];
+
+ for(let i=0;i<count;i++){
+  const bot=bots[(turn+i)%bots.length];
+  selected.push(bot);
+ }
+
+ turn=(turn+count)%bots.length;
+
+ for(const bot of selected){
+  typing.textContent=bot.name+" is typing...";
+  await sleep(5000+Math.floor(Math.random()*1001));
+
+  const reply=getReply(bot,userText);
+  addMessage(bot.name,bot.role,bot.letter,
+  bot.avatar,reply);
+
+  typing.textContent="";
+  await sleep(500);
+ }
+
+ typing.textContent="";
+ busy=false;
+}
+
+document.getElementById("chatForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const text=input.value.trim();
+ if(!text||busy)return;
+
+ addMessage("You","","Y","me",text,true);
+ history.push({sender:"You",message:text});
+ input.value="";
+
+ botConversation(text);
+});
+
+messages.scrollTop=messages.scrollHeight;
+</script>
+</body>
+</html>
